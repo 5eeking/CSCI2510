@@ -1,17 +1,17 @@
 class LevelController extends Component {
     start() {
         // Loads the first scene.
-        let gameNameTextGameObject = GameObject.find("GameNameTextGameObject")
-        if (!gameNameTextGameObject) {
+        if (Globals.currentScene != 1) {
             SceneManager.loadScene(GenericLevel, true)
         }
+        SceneManager.loadScene(CameraLevel, true)
     }
 
     update() {
         // Changes the scene when the player goes off screen
         // dependant on the camera position. Also changing the color of the ground at the same time.
         let mainGameObject = GameObject.find("Main")
-        if (mainGameObject) {
+        if (mainGameObject && Globals.currentScene == 3) {
             let mainPosition = mainGameObject.transform.position
             if (mainPosition.x + 20 <= Camera.main.transform.position.x - window.innerWidth/2) {
                 if (Globals.currentScene == 1) {

@@ -21,6 +21,7 @@
         <script src = "../../engine/GameObject.js"></script>
         <script src = "../../engine/Time.js"></script>
         <script src = "../../engine/Collisions.js"></script>
+        <script src = "../../engine/RectGameObject.js"></script>
         <script src = "../../engine/Node2.js"></script>
         <script src = "../../engine/SinglyLinkedList.js"></script>
         <script src = "../../engine/Queue.js"></script>
@@ -35,12 +36,15 @@
         <script src = "../../engine/components/Camera.js"></script>
         <script src = "../../engine/components/Collider.js"></script>
         <script src = "../../engine/components/RigidBody.js"></script>
+        <script src = "../../engine/components/RectTransform.js"></script>
 
         <!-- Scene Files -->
         <script src = "./scenes/GenericLevel.js"></script>
+        <script src = "./scenes/ApartmentLevel.js"></script>
         <script src = "./scenes/Level01.js"></script>
         <script src = "./scenes/Level02.js"></script>
         <script src = "./scenes/StartLevel.js"></script>
+        <script src = "./scenes/CameraLevel.js"></script>
 
         <!-- Player Game Object File -->
         <script src = "./gameObjects/MainGameObject.js"></script>
@@ -71,11 +75,12 @@
         <script src = "./gameObjects/DashTextGameObject.js"></script>
 
         <!-- Start Screen Game Object Files -->
-        <script src = "./gameObjects/StartBackgroundGameObject.js"></script>
         <script src = "./gameObjects/StartButtonGameObject.js"></script>
-        <script src = "./gameObjects/StartButtonHighlightGameObject.js"></script>
         <script src = "./gameObjects/StartButtonTextGameObject.js"></script>
         <script src = "./gameObjects/GameNameTextGameObject.js"></script>
+
+        <!-- Apartment Game Object Files -->
+        <script src = "./gameObjects/ApartmentStructureGameObject.js"></script>
 
         <!-- Level Controller Game Object File -->
         <script src = "./gameObjects/LevelControllerGameObject.js"></script>
@@ -120,5 +125,6 @@
             Engine.start(StartLevel, Settings)
             
         </script>
+    <script src="gameObjects/StartBackgroundGameObject.js"></script>
     </body>
 </html>

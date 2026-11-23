@@ -1,5 +1,6 @@
 class Scene {
     gameObjects = []
+    hovered = undefined
 
     constructor(backgroundColor) {
         let cameraGameObject = new GameObject("MainCamera", ["MainCamera"])
@@ -10,7 +11,7 @@ class Scene {
         }
     }
 
-    instantiate(gameObject, position = new Vector2(0, 0), rotation = 0) {
+    instantiate(gameObject, position = new Vector2(0, 0), rotation = 0, z = 0) {
         this.gameObjects.push(gameObject)
         gameObject.transform.position = position
         gameObject.transform.rotation = rotation
@@ -45,11 +46,67 @@ class Scene {
             let worldPositionDOMPoint = matrix.inverse().transformPoint(Input.mousePosition)
             let worldPosition = new Vector2(worldPositionDOMPoint.x, worldPositionDOMPoint.y)
 
+            let topUI = undefined
+            let topWorld = undefined
+            let topObject = undefined
+
             for (const gameObject of collidable/*.filter(c=>c.layer!="UI")*/) {
-                if (Collisions.isCollisionPointPolygon(collidable.layer == "UI" ? worldPosition : Input.mousePosition, gameObject)) {
-                    gameObject.broadcastMessage("onMouseOver", [])
+                if (!Collisions.isCollisionPointPolygon(gameObject.layer == "UI" ? Input.mousePosition : worldPosition, gameObject)) {
+                    continue
+                }
+                if (gameObject.layer == "UI") {
+                    if (!topUI || gameObject.transform.z >= topUI.transform.z) {
+                        topUI = gameObject
+                    }
+                } else {
+                    if (!topWorld || gameObject.transform.z >= topWorld.transform.z) {
+                        topWorld = gameObject
+                    }
+                }
+                    // gameObject.broadcastMessage("onMouseOver", [])
+
+                    // if (this.hovered) {
+                    //     if (gameObject != this.hovered && gameObject.transform.z > this.hovered.transform.z) {
+                    //         this.hovered.broadcastMessage("onMouseLeave", [])
+
+                    //         gameObject.broadcastMessage("onMouseEnter", [])
+
+                    //         this.hovered = gameObject
+                    //     }
+                    // } else if (gameObject) {
+                    //     gameObject.broadcastMessage("onMouseEnter", [])
+
+                    //     this.hovered = gameObject
+                    // }
+            }
+
+            if (topUI) {
+                topObject = topUI
+            } else if (topWorld) {
+                topObject = topWorld
+            }
+            if (topObject) {
+                if (this.hovered) {
+                    if (this.hovered.markForDestroy) {
+                        this.hovered = undefined
+                    }
+
+                    if (topObject != this.hovered) {
+                        if (this.hovered) {
+                            this.hovered.broadcastMessage("onMouseLeave", [])
+                        }
+                        topObject.broadcastMessage("onMouseEnter", [])
+                    }
+
+                    this.hovered = topObject
+                    topObject.broadcastMessage("onMouseOver", [])
+                } else {
+                    topObject.broadcastMessage("onMouseEnter", [])
+                    this.hovered = topObject
+                    topObject.broadcastMessage("onMouseOver", [])
                 }
             }
+            
             // for (const gameObject of collidable.filter(c=>c.layer=="UI")) {
             //     if (Collisions.isCollisionPointPolygon(Input.mousePosition, gameObject)) {
             //         gameObject.broadcastMessage("onMouseOver", [])
@@ -63,6 +120,10 @@ class Scene {
             for (let j = i + 1; j < collidable.length; j++) {
                 const one = collidable[i]
                 const two = collidable[j]
+
+                // Continue if they are not in my collision layers list
+                if (Engine.collisionLayers.length > 0 && !Engine.collisionLayers.some(pair=>(pair[0] == one.layer && pair[1] == two.layer) || (pair[0] == two.layer && pair[1] == one.layer)))
+                    continue
                 if (!one.getComponent(RigidBody) && !two.getComponent(RigidBody))
                     continue
 

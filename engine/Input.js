@@ -37,14 +37,14 @@ class Input {
         Input.mouseButtonsUpThisFrame.push(event.button)
     }
 
-    static keydown(event) {
+    static keyDown(event) {
         if(!Input.keysDown.includes(event.code)) {
             Input.keysDown.push(event.code)
             Input.keysDownThisFrame.push(event.code)
         }
     }
 
-    static keyup(event) {
+    static keyUp(event) {
         let index = Input.keysDown.indexOf(event.code)
         Input.keysDown.splice(index, 1)
 

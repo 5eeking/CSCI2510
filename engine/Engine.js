@@ -4,6 +4,7 @@ class Engine {
     static ctx
 
     static layers = ["default", "UI"]
+    static collisionLayers = []
 
     static aspectRatio
 
@@ -12,15 +13,17 @@ class Engine {
     static letterBoxingWidth = 0
     static letterBoxingHeight = 0
 
+    static lastTimeStep
+
     static start(nextScene, settings) {
         Engine.canvas = document.querySelector("#canv")
         Engine.ctx = Engine.canvas.getContext("2d")
 
-        addEventListener("keydown", Input.keydown)
-        addEventListener("keyup", Input.keyup)
+        addEventListener("keydown", Input.keyDown)
+        addEventListener("keyup", Input.keyUp)
 
-        addEventListener("mousedown", Input.mousedown)
-        addEventListener("mouseup", Input.mouseup)
+        addEventListener("mousedown", Input.mouseDown)
+        addEventListener("mouseup", Input.mouseUp)
 
         addEventListener("mousemove", Input.mouseMove)
 
@@ -32,12 +35,23 @@ class Engine {
             Engine.layers = settings.layers
             Engine.aspectRatio = settings.aspectRatio
             Engine.cameraWidthInWorldSpace = settings.cameraWidthInWorldSpace
+            if (settings.collisionLayers) {
+                Engine.collisionLayers = settings.collisionLayers
+            }
         }
 
         requestAnimationFrame(Engine.gameLoop)
     }
 
-    static gameLoop(){
+    static gameLoop(timestamp){
+        if (!Engine.lastTimeStep) {
+            Engine.lastTimeStep = timestamp
+        } else {
+            const diffInMilliseconds = timestamp - Engine.lastTimeStep
+            const diffInSeconds = diffInMilliseconds / 1000
+            Time.deltaTime = Math.min(diffInSeconds, 1/60)
+            Engine.lastTimeStep = timestamp
+        }
 
         SceneManager.update()
 
