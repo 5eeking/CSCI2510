@@ -1,27 +1,26 @@
 class StartLevel extends Scene {
     constructor() {
-        super()
+        super("blue")
         
-        this.instantiate(new StartBackgroundGameObject())
+        const background = this.instantiate(new StartBackgroundGameObject())
+        background.transform.setPosition(new Vector2(-0.5, -0.5), new Vector2(-0.5, -0.5), new Vector2(0, 0), new Vector2(550, 2000))
+
+        const startButtonHighlight = this.instantiate(new StartButtonGameObject(), new Vector2(0, 0))
+        startButtonHighlight.transform.setPosition(new Vector2(0, 0.5), new Vector2(0, 0.5), new Vector2(0, -20), new Vector2(420, 20), true)
+        startButtonHighlight.getComponent(Polygon).fillStyle = "white"
+        startButtonHighlight.tags.push("highlight")
 
         const startButton = this.instantiate(new StartButtonGameObject(), new Vector2(0, 0), 0, 1)
-        startButton.transform.anchorMin = new Vector2(0.5, 0.5)
-        startButton.transform.anchorMax = new Vector2(0.5, 0.5)
-        startButton.transform.offsetUpperLeft = new Vector2(-100, -50)
-        startButton.transform.offsetLowerRight = new Vector2(100, 50)
+        startButton.transform.setPosition(new Vector2(0, 0.5), new Vector2(0, 0.5), new Vector2(0, -20), new Vector2(400, 20), true)
         startButton.transform.z = 1
+        startButton.addComponent(new Collider(), {isTrigger: true})
+        startButton.addComponent(new StartButtonController())
 
         const startButtonText = this.instantiate(new StartButtonTextGameObject())
-        startButtonText.transform.anchorMin = new Vector2(0.5, 0.5)
-        startButtonText.transform.anchorMax = new Vector2(0.5, 0.5)
-        startButtonText.transform.offsetUpperLeft = new Vector2(-2, 4)
-        startButtonText.transform.offsetLowerRight = new Vector2(2, 8)
+        startButtonText.transform.setPosition(new Vector2(0, 0.5), new Vector2(0, 0.5), new Vector2(70, 4), new Vector2(74, 8), true)
 
-        const gameName = this.instantiate(new GameNameTextGameObject(), new Vector2(window.innerWidth/2 - 55, window.innerHeight/2 - 100))
-        gameName.transform.anchorMin = new Vector2(0.5, 0.5)
-        gameName.transform.anchorMax = new Vector2(0.5, 0.5)
-        gameName.transform.offsetUpperLeft = new Vector2(-4, -120)
-        gameName.transform.offsetLowerRight = new Vector2(4, -113)
+        const gameName = this.instantiate(new GameNameTextGameObject())
+        gameName.transform.setPosition(new Vector2(0, 0.5), new Vector2(0, 0.5), new Vector2(20, -70), new Vector2(28, -63), true)
 
         this.instantiate(new LevelControllerGameObject())
     }

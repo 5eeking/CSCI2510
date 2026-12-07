@@ -1,13 +1,19 @@
 class Level01 extends Scene {
     constructor() {
-        super()
+        super("skyblue")
         this.instantiate(new GroundGameObject(), new Vector2(0, window.innerHeight/2))
         for (let i = -2000; i < 2000; i += 200) {
-            this.instantiate(new GroundTextureGameObject, new Vector2(i, window.innerHeight/2))
+            this.instantiate(new GroundTextureGameObject(), new Vector2(i, window.innerHeight/2))
         }
 
-        this.instantiate(new QuestBoardGameObject(), new Vector2(0, -109))
-        this.instantiate(new QuestBoardTextGameObject(), new Vector2(-30, -109))
+        this.instantiate(new QuestBoardGameObject(), new Vector2(400, -109))
+        this.instantiate(new QuestBoardTextGameObject(), new Vector2(400, -109))
+
+        let apartment = this.instantiate(new ApartmentStructureGameObject(), new Vector2(0, -500))
+        apartment.transform.scale = new Vector2(200, 500)
+        apartment.layer = "background"
+
+        this.instantiate(new DoorGameObject(), new Vector2(0, -109))
 
         //this.instantiate(new TestGameObject())
 

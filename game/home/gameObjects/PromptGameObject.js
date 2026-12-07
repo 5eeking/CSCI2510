@@ -1,7 +1,7 @@
-class QuestPromptGameObject extends GameObject {
+class PromptGameObject extends GameObject {
    constructor() {
-       super("QuestPrompt", [], "UI")
+       super("PromptGameObject", [], "UI")
        this.addComponent(new TextLabel(), {fillStyle: "white", text:"Press \"E\" to interact", font: "15px Times"})
-       this.addComponent(new QuestPromptController())
+       this.addComponent(new PromptController())
    }
 }

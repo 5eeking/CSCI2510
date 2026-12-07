@@ -1,6 +1,6 @@
 class MainGameObject extends GameObject {
     constructor() {
-        super("Main", [], "foreground")
+        super("Main", [], "player")
         this.addComponent(new Polygon(), {fillStyle:"black", points:Assets.square})
 
         this.addComponent(new Collider())

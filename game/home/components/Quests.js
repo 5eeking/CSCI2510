@@ -44,21 +44,21 @@ class Quests extends Component {
         switch (difficulty) {
             case 1:
                 this.difficultyText = "Easy Difficulty"
-                difficultyNum = this.getRandomInteger(1, 4) * questMultiplier
+                difficultyNum = Mathf.getRandomInteger(1, 4) * questMultiplier
                 reward = Math.floor(difficultyNum * 15 / questMultiplier)
                 this.gameObject.getComponent(QuestGoal).reward = reward
                 this.rewardText = "Recieve " + reward + " coins."
                 return difficultyNum
             case 2:
                 this.difficultyText = "Medium Difficulty"
-                difficultyNum = this.getRandomInteger(5, 9) * questMultiplier
+                difficultyNum = Mathf.getRandomInteger(5, 9) * questMultiplier
                 reward = Math.floor(difficultyNum * 25 / questMultiplier)
                 this.gameObject.getComponent(QuestGoal).reward = reward
                 this.rewardText = "Recieve " + reward + " coins."
                 return difficultyNum
             case 3:
                 this.difficultyText = "Hard Difficulty"
-                difficultyNum = this.getRandomInteger(10, 15) * questMultiplier
+                difficultyNum = Mathf.getRandomInteger(10, 15) * questMultiplier
                 reward = Math.floor(difficultyNum * 35 / questMultiplier)
                 this.gameObject.getComponent(QuestGoal).reward = reward
                 this.rewardText = "Recieve " + reward + " coins."
@@ -66,9 +66,5 @@ class Quests extends Component {
             default:
                 return 0
         }
-    }
-
-    getRandomInteger(min, max) {
-        return Math.floor(Math.random() * (max - min + 1)) + min
     }
 }

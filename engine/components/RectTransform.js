@@ -6,4 +6,12 @@ class RectTransform extends Transform {
     offsetLowerRight = new Vector2(0, 0)
 
     useLetterBoxing = false
+
+    setPosition(min, max, left, right, letter = false) {
+        this.anchorMin = min
+        this.anchorMax = max
+        this.offsetUpperLeft = left
+        this.offsetLowerRight = right
+        this.useLetterBoxing = letter
+    }
 }

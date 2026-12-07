@@ -123,15 +123,22 @@ class UpdateComponent extends Component {
             this.dashCurrent = 0
         }
         //console.log(this.transform.position.x)
-        if (this.transform.position.x < 500 && this.transform.position.x > -500) {
-            Camera.main.transform.position = this.transform.position.clone()
+        let cameraStopPoint = ((Globals.worldSize / 2) * 440) - (Engine.cameraWidthInWorldSpace / 2) + 220
+        if (((this.transform.position.x > 500 || this.transform.position.x < -500) && !(Globals.currentScene == 3)) || ((this.transform.position.x > cameraStopPoint || this.transform.position.x < -cameraStopPoint) && Globals.currentScene == 3)) {
+            Camera.main.transform.position.y = Mathf.lerpNumber(Camera.main.transform.position.y, this.transform.position.clone().y, 0.3)
         } else {
-            Camera.main.transform.position.y = this.transform.position.clone().y
+            Camera.main.transform.position = Mathf.lerpVector(Camera.main.transform.position, this.transform.position.clone(), 0.3)
         }
     }
 
     onCollisionStay(other, minimumTransformVector) {
-        this.gameObject.getComponent(RigidBody).velocity.y = 0
-        this.isGrounded = true
+
+        if (minimumTransformVector.y < 0 && this.rigidBody.velocity.y > 0) {
+            this.rigidBody.velocity.y = 0
+            this.isGrounded = true
+        }
+        if (minimumTransformVector.y > 0 && this.rigidBody.velocity.y < 0) {
+            this.rigidBody.velocity.y = 0
+        }
     }
 }

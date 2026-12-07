@@ -25,6 +25,7 @@
         <script src = "../../engine/Node2.js"></script>
         <script src = "../../engine/SinglyLinkedList.js"></script>
         <script src = "../../engine/Queue.js"></script>
+        <script src = "../../engine/Mathf.js"></script>
 
         <!-- Component Engine Files -->
         <script src = "../../engine/Component.js"></script>
@@ -44,7 +45,7 @@
         <script src = "./scenes/Level01.js"></script>
         <script src = "./scenes/Level02.js"></script>
         <script src = "./scenes/StartLevel.js"></script>
-        <script src = "./scenes/CameraLevel.js"></script>
+        <script src = "./scenes/Loading.js"></script>
 
         <!-- Player Game Object File -->
         <script src = "./gameObjects/MainGameObject.js"></script>
@@ -53,6 +54,7 @@
         <!-- Ground Game Object Files -->
         <script src = "./gameObjects/GroundGameObject.js"></script>
         <script src = "./gameObjects/GroundTextureGameObject.js"></script>
+        <script src = "./gameObjects/BattlefieldGroundGameObject.js"></script>
 
         <!-- Projectile Game Object Files -->
         <script src = "./gameObjects/LaserGameObject.js"></script>
@@ -62,7 +64,7 @@
         <script src = "./gameObjects/QuestBoardGameObject.js"></script>
         <script src = "./gameObjects/QuestBoardTextGameObject.js"></script>
         <script src = "./gameObjects/QuestBoardPopupGameObject.js"></script>
-        <script src = "./gameObjects/QuestPromptGameObject.js"></script>
+        <script src = "./gameObjects/PromptGameObject.js"></script>
         <script src = "./gameObjects/QuestPaperGameObject.js"></script>
         <script src = "./gameObjects/QuestPaperTextGameObject.js"></script>
         <script src = "./gameObjects/QuestGameObject.js"></script>
@@ -78,9 +80,22 @@
         <script src = "./gameObjects/StartButtonGameObject.js"></script>
         <script src = "./gameObjects/StartButtonTextGameObject.js"></script>
         <script src = "./gameObjects/GameNameTextGameObject.js"></script>
+        <script src = "./gameObjects/StartBackgroundGameObject.js"></script>
+
+        <!-- Loading Screen Game Object Files -->
+        <script src = "./gameObjects/LoadingTextGameObject.js"></script>
+        <script src = "./gameObjects/LoadingSymbolGameObject.js"></script>
 
         <!-- Apartment Game Object Files -->
         <script src = "./gameObjects/ApartmentStructureGameObject.js"></script>
+        <script src = "./gameObjects/DoorGameObject.js"></script>
+        <script src = "./gameObjects/TransporterGameObject.js"></script>
+
+        <!-- World Builder Game Object File -->
+        <script src = "./gameObjects/WorldBuilderControllerGameObject.js"></script>
+
+        <!-- Enemy Game Object Files -->
+        <script src = "./gameObjects/EnemyGameObject.js"></script>
 
         <!-- Level Controller Game Object File -->
         <script src = "./gameObjects/LevelControllerGameObject.js"></script>
@@ -99,7 +114,7 @@
 
         <!-- Quest Components -->
         <script src = "./components/QuestBoardController.js"></script>
-        <script src = "./components/QuestPromptController.js"></script>
+        <script src = "./components/PromptController.js"></script>
         <script src = "./components/QuestPaperController.js"></script>
         <script src = "./components/Quests.js"></script>
         <script src = "./components/QuestGoal.js"></script>
@@ -107,11 +122,25 @@
         <!-- Start Screen Components -->
         <script src = "./components/StartButtonController.js"></script>
 
+        <!-- Loading Screen Components -->
+        <script src = "./components/LoadingTextController.js"></script>
+        <script src = "./components/LoadingSymbolController.js"></script>
+
         <!-- Portal Component -->
         <script src = "./components/PortalController.js"></script>
 
         <!-- Level Component -->
         <script src = "./components/LevelController.js"></script>
+
+        <!-- Apartment Components -->
+        <script src = "./components/DoorGameObjectController.js"></script>
+        <script src = "./components/TransporterGameObjectController.js"></script>
+
+        <!-- World Builder Component -->
+        <script src = "./components/WorldBuilderController.js"></script>
+
+        <!-- Enemy Component -->
+        <script src = "./components/EnemyController.js"></script>
 
         <script src = "./components/TestController.js"></script>
 
@@ -125,6 +154,5 @@
             Engine.start(StartLevel, Settings)
             
         </script>
-    <script src="gameObjects/StartBackgroundGameObject.js"></script>
     </body>
 </html>
