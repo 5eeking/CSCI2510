@@ -10,4 +10,9 @@ class Globals {
     static loadingNext = 0
     static loadingText = ""
     static worldSize = 10
+    static playerHealthPoints = 0
+    static playerAttackPoints = 0
+    static playerXP = 0
+    static playerLVL = 0
+    static playerXPGoal = 500
 }

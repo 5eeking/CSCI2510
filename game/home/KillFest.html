@@ -38,6 +38,7 @@
         <script src = "../../engine/components/Collider.js"></script>
         <script src = "../../engine/components/RigidBody.js"></script>
         <script src = "../../engine/components/RectTransform.js"></script>
+        <script src = "../../engine/components/BehaviorTree.js"></script>
 
         <!-- Scene Files -->
         <script src = "./scenes/GenericLevel.js"></script>
@@ -46,6 +47,15 @@
         <script src = "./scenes/Level02.js"></script>
         <script src = "./scenes/StartLevel.js"></script>
         <script src = "./scenes/Loading.js"></script>
+        <script src = "./scenes/Death.js"></script>
+
+        <!-- Behavior Nodes -->
+        <script src = "./behaviorNodes/BTFire.js"></script>
+        <script src = "./behaviorNodes/BTFollow.js"></script>
+        <script src = "./behaviorNodes/BTGetCloser.js"></script>
+        <script src = "./behaviorNodes/BTMelee.js"></script>
+        <script src = "./behaviorNodes/BTPatrol.js"></script>
+        <script src = "./behaviorNodes/BTRun.js"></script>
 
         <!-- Player Game Object File -->
         <script src = "./gameObjects/MainGameObject.js"></script>
@@ -69,9 +79,6 @@
         <script src = "./gameObjects/QuestPaperTextGameObject.js"></script>
         <script src = "./gameObjects/QuestGameObject.js"></script>
 
-        <!-- Portal Game Object File -->
-        <script src = "./gameObjects/PortalGameObject.js"></script>
-
         <!-- Dash Game Object Files -->
         <script src = "./gameObjects/DashGameObject.js"></script>
         <script src = "./gameObjects/DashTextGameObject.js"></script>
@@ -94,13 +101,18 @@
         <!-- World Builder Game Object File -->
         <script src = "./gameObjects/WorldBuilderControllerGameObject.js"></script>
 
-        <!-- Enemy Game Object Files -->
+        <!-- Enemy Game Object File -->
         <script src = "./gameObjects/EnemyGameObject.js"></script>
+
+        <!-- Health Bar Game Object File -->
+        <script src = "./gameObjects/HealthBarGameObject.js"></script>
+
+        <!-- Level Game Object Files -->
+        <script src = "./gameObjects/ExperienceBarGameObject.js"></script>
+        <script src = "./gameObjects/LevelTextGameObject.js"></script>
 
         <!-- Level Controller Game Object File -->
         <script src = "./gameObjects/LevelControllerGameObject.js"></script>
-
-        <script src = "./gameObjects/TestGameObject.js"></script>
 
         <!-- Player Component -->
         <script src = "./components/UpdateComponent.js"></script>
@@ -126,11 +138,9 @@
         <script src = "./components/LoadingTextController.js"></script>
         <script src = "./components/LoadingSymbolController.js"></script>
 
-        <!-- Portal Component -->
-        <script src = "./components/PortalController.js"></script>
-
-        <!-- Level Component -->
+        <!-- Level Controller Component -->
         <script src = "./components/LevelController.js"></script>
+        <script src = "./components/DeathSceneController.js"></script>
 
         <!-- Apartment Components -->
         <script src = "./components/DoorGameObjectController.js"></script>
@@ -142,12 +152,21 @@
         <!-- Enemy Component -->
         <script src = "./components/EnemyController.js"></script>
 
-        <script src = "./components/TestController.js"></script>
+        <!-- Health Bar Component -->
+        <script src = "./components/HealthBarController.js"></script>
+
+        <!-- Level Components-->
+        <script src = "./components/ExperienceBarController.js"></script>
+        <script src = "./components/LevelTextController.js"></script>
+
+        <!-- Stats Component -->
+        <script src = "./components/Stats.js"></script>
 
         <!-- Other Files Containing Important Information -->
         <script src = "./Assets.js"></script>
         <script src = "./Globals.js"></script>
         <script src = "./Settings.js"></script>
+        <script src = "./components/GroundVariation.js"></script>
 
         <script>
 

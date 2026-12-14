@@ -7,7 +7,7 @@ class GroundGameObject extends GameObject {
         this.transform.scale = new Vector2(1300, 360)
 
         // let count = 0
-        // for (let i = -6000 - window.innerWidth; i < 6000 + window.innerWidth/2; i += 100) {
+        // for (let i = -6000 - Engine.canvas.width; i < 6000 + Engine.canvas.width/2; i += 100) {
         //     count += 1
         //     if (Globals.groundColor == "green") {
         //         Globals.groundColor = "darkgreen"
@@ -21,8 +21,8 @@ class GroundGameObject extends GameObject {
         //     this.addComponent(new Polygon(), {fillStyle: Globals.groundColor, points:[
         //         new Vector2(i + 768, 0),
         //         new Vector2(i + 868, 0),
-        //         new Vector2(i + 868, window.innerHeight/2),
-        //         new Vector2(i + 768, window.innerHeight/2)
+        //         new Vector2(i + 868, Engine.canvas.height/2),
+        //         new Vector2(i + 768, Engine.canvas.height/2)
         //     ]})
         // }
     }

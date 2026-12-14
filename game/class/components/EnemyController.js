@@ -3,7 +3,7 @@ class EnemyController extends Component {
     points = 0
     update() {
         this.transform.position.x += Time.deltaTime * 150 * this.direction
-        if (this.transform.position.x > window.innerWidth - 20) {
+        if (this.transform.position.x > Engine.canvas.width - 20) {
             this.direction = -1
         }
         if (this.transform.position.x < 20) {

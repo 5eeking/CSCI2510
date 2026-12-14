@@ -19,10 +19,17 @@ class BTSequence {
     update(gameObject) {
         const result = this.children[this.index].update(gameObject)
         if (result == BehaviorTree.RUNNING) {
-            // continue
+            return BehaviorTree.RUNNING
+        } else if (result == BehaviorTree.FAILED) {
+            this.reset()
+            return BehaviorTree.FAILED
         } else {
             this.index = (this.index + 1) % this.children.length
             this.children[this.index].reset()
+        }
+
+        if (this.index == this.children.length - 1) {
+            return BehaviorTree.SUCCEEDED
         }
     }
 
@@ -33,12 +40,33 @@ class BTSequence {
 }
 
 class BTParallel {
-    constructor(children) {
+    constructor(children, successRequired = 0, failureRequired = 1) {
         this.children = children
+        this.successRequired = successRequired != 0 ? successRequired : this.children.length
+        this.failureRequired = failureRequired
+        this.results = [undefined] * this.children.length
     }
 
     update(gameObject) {
-        this.children.forEach(c=>c.update(gameObject))
+        for (let i = 0; i < this.children.length; i++) {
+            if ([BehaviorTree.SUCCEEDED, BehaviorTree.FAILED].some(sub => this.results[i] == sub)) {
+                continue
+            }
+            this.results[i] = this.children[i].update(gameObject)
+        }
+
+        let success = this.results.filter(r=>r == BehaviorTree.SUCCEEDED).length
+        let failure = this.results.filter(r=>r == BehaviorTree.FAILED).length
+
+        if (success >= this.successRequired) {
+            this.reset()
+            return BehaviorTree.SUCCEEDED
+        }
+        if (failure >= this.failureRequired) {
+            this.reset()
+            return BehaviorTree.FAILED
+        }
+        return BehaviorTree.RUNNING
     }
 
     reset() {
@@ -55,13 +83,17 @@ class BTSelector {
     update(gameObject) {
         const result = this.children[this.index].update(gameObject)
         if (result == BehaviorTree.RUNNING) {
-            // continue
+            return BehaviorTree.RUNNING
         } else if (result == BehaviorTree.SUCCEEDED) {
-            this.index = 0
-            this.children[this.index].reset()
+            this.reset()
+            return BehaviorTree.SUCCEEDED
         } else {
             this.index = (this.index + 1) % this.children.length
             this.children[this.index].reset()
+        }
+
+        if (this.index == this.children.length - 1) {
+            return BehaviorTree.FAILED
         }
     }
 

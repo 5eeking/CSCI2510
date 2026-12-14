@@ -29,6 +29,12 @@ class Engine {
 
         addEventListener("contextmenu", e=>e.preventDefault())
 
+        // addEventListener("keydown", function(key) {
+        //     if (key.keyCode == 123) {
+        //         key.preventDefault()
+        //     }
+        // })
+
         SceneManager.nextScene = nextScene
 
         if (settings) {

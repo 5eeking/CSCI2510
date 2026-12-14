@@ -71,7 +71,7 @@ class QuestPaperController extends Component {
    }
 
    onMouseOver() {
-      if (Input.mouseButtonsDown.includes("     ")) {
+      if (Input.mouseButtonsDownThisFrame.includes(0)) {
          // Change scenes to an open world like scene.
          Globals.quests.push(this.selectableQuest)
          for (let i = 0; i < 2; i++) {

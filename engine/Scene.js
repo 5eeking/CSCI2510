@@ -5,6 +5,8 @@ class Scene {
     constructor(backgroundColor) {
         let cameraGameObject = new GameObject("MainCamera", ["MainCamera"])
         cameraGameObject.addComponent(new Camera())
+        // cameraGameObject.addComponent(new Polygon(), {points: [new Vector2(-Engine.canvas.width/2, -Engine.canvas.height/2), new Vector2(Engine.canvas.width/2, -Engine.canvas.height/2), new Vector2(Engine.canvas.width/2, Engine.canvas.height/2), new Vector2(-Engine.canvas.width/2, Engine.canvas.height/2)], alpha:0})
+        // cameraGameObject.addComponent(new Collider(), {isTrigger:true})
         this.instantiate(cameraGameObject)
         if (backgroundColor) {
             cameraGameObject.getComponent(Camera).backgroundColor = backgroundColor
@@ -197,7 +199,9 @@ class Scene {
 
         for (const layer of Engine.layers.filter(l => l != "UI")) {
             for (const gameObject of this.gameObjects.filter(go => go.layer == layer)) {
-                gameObject.draw(ctx)
+                // if (!Collisions.isCollisionPolygonPolygon(gameObject, Camera.main)){
+                    gameObject.draw(ctx)
+                //}
             }
         }
 

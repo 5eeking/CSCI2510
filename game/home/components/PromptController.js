@@ -4,10 +4,10 @@ class PromptController extends Component {
 
         if (Input.keysUpThisFrame.includes("KeyE")) {
             if (!questBoardPopupGameObject && Globals.currentScene == 2 && this.gameObject.tags.includes("quest")) {
-                instantiate(new QuestBoardPopupGameObject(), new Vector2(window.innerWidth/2, window.innerHeight/2))
-                instantiate(new QuestPaperGameObject(), new Vector2(window.innerWidth/2 - 200, window.innerHeight/2 - 150))
-                instantiate(new QuestPaperGameObject(), new Vector2(window.innerWidth/2, window.innerHeight/2 + 150))
-                instantiate(new QuestPaperGameObject(), new Vector2(window.innerWidth/2 + 250, window.innerHeight/2 - 100))
+                instantiate(new QuestBoardPopupGameObject(), new Vector2(Engine.canvas.width/2, Engine.canvas.height/2))
+                instantiate(new QuestPaperGameObject(), new Vector2(Engine.canvas.width/2 - 200, Engine.canvas.height/2 - 150))
+                instantiate(new QuestPaperGameObject(), new Vector2(Engine.canvas.width/2, Engine.canvas.height/2 + 150))
+                instantiate(new QuestPaperGameObject(), new Vector2(Engine.canvas.width/2 + 250, Engine.canvas.height/2 - 100))
             }
 
             if (Globals.currentScene == 1 && this.gameObject.tags.includes("door")) {

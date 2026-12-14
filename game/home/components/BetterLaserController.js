@@ -4,6 +4,7 @@ class BetterLaserController extends Component {
    velocity
    radians = 0
    speed = 600
+   gameObjectParent
 
    fixedUpdate() {
       if (this.fire) {
@@ -15,38 +16,21 @@ class BetterLaserController extends Component {
    update() {
       if (this.fire) {
          if (!this.velocity) {
-            this.velocity = new Vector2(this.speed * Math.cos(this.radians), this.speed * Math.sin(this.radians))
-            //console.log(this.velocity)
+            this.velocity = Mathf.getAngularVelocity(this.speed, this.radians)
          }
 
          // Destroys the laser if it goes off screen dependant on the camera position.
-         if (this.transform.position.x < Camera.main.transform.position.x - window.innerWidth || 
-            this.transform.position.x > Camera.main.transform.position.x + window.innerWidth ||
-            this.transform.position.y < Camera.main.transform.position.y - window.innerHeight ||
-            this.transform.position.y > Camera.main.transform.position.y + window.innerHeight) {
+         if (Mathf.leavesCameraSpace(this.transform.position)) {
                this.gameObject.destroy()
-               //console.log("working")
          }
 
       } else {
-         let mainGameObject = GameObject.find("Main")
-         this.radians = this.getMouseAngle(Input.mousePosition, new Vector2(window.innerWidth/2, window.innerHeight/2))
-         this.transform.position = this.getCircularPosition(mainGameObject.transform.position, this.radians)
+         let primaryPosition = this.gameObjectParent instanceof MainGameObject ? new Vector2(this.gameObjectParent.transform.position.clone().x - Camera.main.transform.position.clone().x + Engine.canvas.width / 2, this.gameObjectParent.transform.position.clone().y - Camera.main.transform.position.clone().y + Engine.canvas.height / 2) : this.gameObjectParent.transform.position.clone()
+         let secondaryPosition = this.gameObjectParent instanceof MainGameObject ? Input.mousePosition : GameObject.find("Main").transform.position.clone()
+         this.radians = Mathf.getAngleBetweenTwoPoints(secondaryPosition, primaryPosition)
+         this.transform.position = Mathf.getAngularPosition(this.gameObjectParent.transform.position, this.radians)
          this.transform.rotation = this.radians + Math.PI/2
       }
-   }
-
-   getMouseAngle(mousePos, playerPos) {
-      let x = mousePos.x - playerPos.x
-      let y = mousePos.y - playerPos.y
-      let mouseAngle = Math.atan2(y, x)
-      return mouseAngle
-   }
-
-   getCircularPosition(playerPos, angle) {
-      let xPos = playerPos.x + 50 * Math.cos(angle)
-      let yPos = playerPos.y + 50 * Math.sin(angle)
-      return new Vector2(xPos, yPos)
    }
 
    fireLaser() {
@@ -55,8 +39,20 @@ class BetterLaserController extends Component {
 
    onTriggerStay(other) {
       //console.log("working")
-      if (other.name == "GroundGameObject" && this.fire) {
-         this.gameObject.destroy()
+      if (this.fire) {
+         if (["GroundGameObject", "ApartmentStructureGameObject", "BattlefieldGroundGameObject"].some(sub => other.name == sub)) {
+            this.gameObject.destroy()
+         }
+
+         if (other.name == "Main" && this.gameObjectParent instanceof EnemyGameObject) {
+            other.getComponent(Stats).changeHealth(this.gameObjectParent.getComponent(Stats).attack)
+            this.gameObject.destroy()
+         }
+
+         if (other.name == "EnemyGameObject" && this.gameObjectParent instanceof MainGameObject) {
+            other.getComponent(Stats).changeHealth(GameObject.find("Main").getComponent(Stats).attack)
+            this.gameObject.destroy()
+         }
       }
    }
 }

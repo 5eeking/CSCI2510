@@ -17,7 +17,14 @@ class LaserController extends Component {
         }
 
         // Destroys the laser if it goes off screen dependant on the camera position.
-        if (this.transform.position.x < Camera.main.transform.position.x - window.innerWidth || this.transform.position.x > Camera.main.transform.position.x + window.innerWidth) {
+        if (Mathf.leavesCameraSpace(this.transform.position)) {
+            this.gameObject.destroy()
+        }
+    }
+
+    onTriggerStay(other) {
+        if (other.name == "EnemyGameObject") {
+            other.getComponent(Stats).changeHealth(GameObject.find("Main").getComponent(Stats).attack/3)
             this.gameObject.destroy()
         }
     }

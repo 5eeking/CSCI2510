@@ -5,7 +5,7 @@ class DoorGameObjectController extends Component{
         let mainGameObject = GameObject.find("Main")
         if (mainGameObject) {
             let mainPosition = mainGameObject.transform.position
-            if (!(mainPosition.x < this.transform.position.x + 50 && mainPosition.x > this.transform.position.x - 50)) {
+            if (!(Mathf.withinObjectWidth(mainPosition, this.transform.position, 50))) {
                 // Destroys the prompt and/or quest board popup if they exist when the player moves away from the quest board.
                 let promptGameObject = GameObject.findGameObjectsWithTag("door")[0]
                 if (promptGameObject) {
@@ -17,7 +17,7 @@ class DoorGameObjectController extends Component{
 
     onTriggerStay(other) {
         if (other.name == "Main" && !GameObject.findGameObjectsWithTag("door")[0]) {
-            let prompt = instantiate(new PromptGameObject(), new Vector2(window.innerWidth/2 - 55, window.innerHeight/2 - 40))
+            let prompt = instantiate(new PromptGameObject(), new Vector2(Engine.canvas.width/2 - 55, Engine.canvas.height/2 - 40))
             prompt.tags.push("door")
         }
     }

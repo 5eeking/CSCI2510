@@ -59,8 +59,19 @@ class UpdateComponent extends Component {
 
     update(){
 
-        if (Input.mouseButtonsDownThisFrame) {
-            //console.log(Input.mouseButtonsDownThisFrame)
+        /*** Level Checks ***/
+        if (Globals.playerXP >= Globals.playerXPGoal) {
+            Globals.playerXP = 0
+            Globals.playerLVL += 1
+            Globals.playerXPGoal += 100
+            Globals.playerAttackPoints += 1
+            Globals.playerHealthPoints += 1
+        }
+
+        /*** Player Health Check ***/
+        if (this.gameObject.getComponent(Stats).health <= 0) {
+            Globals.currentScene = 0
+            SceneManager.loadScene(Death)
         }
 
         /*** Player jump movement. ***/
@@ -74,36 +85,39 @@ class UpdateComponent extends Component {
         }
 
         /*** Laser Creation ***/
-        if (Input.keysDown.includes("KeyF") && this.laserCooldown == 0) {
-            this.laserCooldown = 1
-            let radians = 0
-            if (this.dir == 1) {
-                radians = Math.PI/2
-            } else {
-                radians = (3*Math.PI)/2
+        if (![1].some(sub => Globals.currentScene == sub)){
+            if (Input.keysDown.includes("KeyF") && this.laserCooldown == 0) {
+                this.laserCooldown = 1
+                let radians = 0
+                if (this.dir == 1) {
+                    radians = Math.PI/2
+                } else {
+                    radians = (3*Math.PI)/2
+                }
+                instantiate(new LaserGameObject(), this.transform.position.clone(), radians)
             }
-            instantiate(new LaserGameObject(), this.transform.position.clone(), radians)
-        }
 
-        let betterLaserGameObject = GameObject.findGameObjectsWithTag("Better")
-        if (Input.keysDown.includes("KeyR") && this.laserCooldown == 0) {
-            //console.log("working")
-            this.laserCooldown = -1
-            instantiate(new BetterLaserGameObject(), this.transform.position.clone())
-        }
-
-        if (Input.keysUpThisFrame.includes("KeyR") && this.laserCooldown == -1) {
-            //console.log("working")
-            this.laserCooldown = 1
-            for (const gameObject of betterLaserGameObject) {
-                gameObject.broadcastMessage("fireLaser", [])
+            let betterLaserGameObject = GameObject.findGameObjectsWithTag("Better")
+            if (Input.keysDown.includes("KeyR") && this.laserCooldown == 0) {
+                //console.log("working")
+                this.laserCooldown = -1
+                let laser = instantiate(new BetterLaserGameObject(), this.transform.position.clone())
+                laser.addComponent(new BetterLaserController(), {gameObjectParent:this.gameObject})
             }
-        }
 
-        if (this.laserCooldown != 0 && this.laserCooldown != -1) {
-            this.laserCooldown += 1
-            if (this.laserCooldown == 20) {
-                this.laserCooldown = 0
+            if (Input.keysUpThisFrame.includes("KeyR") && this.laserCooldown == -1) {
+                //console.log("working")
+                this.laserCooldown = 1
+                for (const gameObject of betterLaserGameObject) {
+                    gameObject.broadcastMessage("fireLaser", [])
+                }
+            }
+
+            if (this.laserCooldown != 0 && this.laserCooldown != -1) {
+                this.laserCooldown += 1
+                if (this.laserCooldown == 20) {
+                    this.laserCooldown = 0
+                }
             }
         }
 
@@ -124,7 +138,8 @@ class UpdateComponent extends Component {
         }
         //console.log(this.transform.position.x)
         let cameraStopPoint = ((Globals.worldSize / 2) * 440) - (Engine.cameraWidthInWorldSpace / 2) + 220
-        if (((this.transform.position.x > 500 || this.transform.position.x < -500) && !(Globals.currentScene == 3)) || ((this.transform.position.x > cameraStopPoint || this.transform.position.x < -cameraStopPoint) && Globals.currentScene == 3)) {
+        if (((this.transform.position.x > 500 || this.transform.position.x < -500) && !(Globals.currentScene == 3)) || 
+            ((this.transform.position.x > cameraStopPoint || this.transform.position.x < -cameraStopPoint) && Globals.currentScene == 3)) {
             Camera.main.transform.position.y = Mathf.lerpNumber(Camera.main.transform.position.y, this.transform.position.clone().y, 0.3)
         } else {
             Camera.main.transform.position = Mathf.lerpVector(Camera.main.transform.position, this.transform.position.clone(), 0.3)
@@ -140,5 +155,9 @@ class UpdateComponent extends Component {
         if (minimumTransformVector.y > 0 && this.rigidBody.velocity.y < 0) {
             this.rigidBody.velocity.y = 0
         }
+    }
+
+    hitPlayer(attack) {
+        this.gameObject.getComponent(Stats).changeHealth(attack)
     }
 }

@@ -12,7 +12,7 @@ class LevelController extends Component {
         // let mainGameObject = GameObject.find("Main")
         // if (mainGameObject && Globals.currentScene == 3) {
         //     let mainPosition = mainGameObject.transform.position
-        //     if (mainPosition.x + 20 <= Camera.main.transform.position.x - window.innerWidth/2) {
+        //     if (mainPosition.x + 20 <= Camera.main.transform.position.x - Engine.canvas.width/2) {
         //         if (Globals.currentScene == 1) {
         //             Globals.currentScene = 2
         //             this.changeScene("red", "darkred", Level02)
@@ -21,7 +21,7 @@ class LevelController extends Component {
         //             this.changeScene("green", "darkgreen", Level01)
         //         }
         //     }
-        //     if (mainPosition.x - 20 >= Camera.main.transform.position.x + window.innerWidth/2) {
+        //     if (mainPosition.x - 20 >= Camera.main.transform.position.x + Engine.canvas.width/2) {
         //         if (Globals.currentScene == 1) {
         //             Globals.currentScene = 2
         //             this.changeScene("red", "darkred", Level02)

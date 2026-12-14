@@ -37,11 +37,6 @@ class StartButtonController extends Component {
    onMouseOver() {
         if (Input.mouseButtonsDownThisFrame.includes(0)) {
             this.startGame = true
-            // Globals.currentScene = 1
-            // SceneManager.loadScene(ApartmentLevel)
-            // SceneManager.loadScene(GenericLevel, true)
-            // Globals.loadingNext = 1
-            // SceneManager.loadScene(Loading)
         }
    }
 

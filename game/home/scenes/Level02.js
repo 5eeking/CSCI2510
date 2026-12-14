@@ -1,12 +1,14 @@
 class Level02 extends Scene {
     constructor() {
         super("darkred")
-        // this.instantiate(new GroundGameObject(), new Vector2(0, window.innerHeight/2))
+        // this.instantiate(new GroundGameObject(), new Vector2(0, Engine.canvas.height/2))
         // for (let i = -2000; i < 2000; i += 200) {
-        //     this.instantiate(new GroundTextureGameObject(), new Vector2(i, window.innerHeight/2))
+        //     this.instantiate(new GroundTextureGameObject(), new Vector2(i, Engine.canvas.height/2))
         // }
 
         // this.instantiate(new QuestBoardGameObject(), new Vector2(0, -100))
+
+        this.instantiate(new LevelControllerGameObject())
 
         this.instantiate(new WorldBuilderControllerGameObject())
 
@@ -23,7 +25,5 @@ class Level02 extends Scene {
         let transporterBase = this.instantiate(new TransporterGameObject, new Vector2(0, -13))
         transporterBase.transform.scale = new Vector2(12, 7)
         transporterBase.getComponent(Polygon).fillStyle = "black"
-        
-        this.instantiate(new LevelControllerGameObject())
     }
 }

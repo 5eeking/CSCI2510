@@ -2,13 +2,13 @@ class ApartmentLevel extends Scene{
     constructor(){
         super("darkgray")
         // Ground
-        this.instantiate(new ApartmentStructureGameObject, new Vector2(0, window.innerHeight/2))
+        this.instantiate(new ApartmentStructureGameObject, new Vector2(0, Engine.canvas.height/2))
         // Roof
-        this.instantiate(new ApartmentStructureGameObject, new Vector2(0, -window.innerHeight))
+        this.instantiate(new ApartmentStructureGameObject, new Vector2(0, -Engine.canvas.height))
         // Right Wall
-        this.instantiate(new ApartmentStructureGameObject, new Vector2(window.innerWidth + 500, 0))
+        this.instantiate(new ApartmentStructureGameObject, new Vector2(Engine.canvas.width + 500, 0))
         // Left Wall
-        this.instantiate(new ApartmentStructureGameObject, new Vector2(-window.innerWidth - 500, 0))
+        this.instantiate(new ApartmentStructureGameObject, new Vector2(-Engine.canvas.width - 500, 0))
 
         // Door
         this.instantiate(new DoorGameObject(), new Vector2(-200, -109))

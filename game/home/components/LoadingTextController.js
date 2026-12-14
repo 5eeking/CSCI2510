@@ -10,10 +10,8 @@ class LoadingTextController extends Component {
                 Globals.currentScene = Globals.loadingNext
                 SceneManager.loadScene(ApartmentLevel)
                 SceneManager.loadScene(GenericLevel, true)
-                console.log(0)
                 break
             case 1:
-                console.log(1)
                 if (Globals.loadingNext == 2) {
                     Globals.currentScene = Globals.loadingNext
                     SceneManager.loadScene(Level01)
@@ -28,12 +26,10 @@ class LoadingTextController extends Component {
                 }
                 break
             case 2:
-                console.log(2)
                 Globals.currentScene = Globals.loadingNext
                 SceneManager.loadScene(ApartmentLevel)
                 break
             case 3:
-                console.log(3)
                 if (Globals.currentScene == 3) {
                     Globals.currentScene = Globals.loadingNext
                     Globals.groundColor = "green"
